@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliações - Cláudio</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 2%, transparent 2%),
+                        radial-gradient(circle, rgba(255,255,255,0.05) 2%, transparent 2%);
+      background-position: 0 0, 25px 25px;
+      background-size: 50px 50px;
+    }
+    h1 {
+      color: #ff4d4d;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    #frase {
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px solid #ff9800;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      min-height: 60px;
+      max-width: 500px;
+      font-size: 1.2rem;
+    }
+    button {
+      padding: 12px 28px;
+      margin: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      background: linear-gradient(135deg, #ff4d4d, #ff9800);
+      color: white;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 0px 12px #ff9800;
+    }
+    #avaliar {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff9800, #ff4d4d);
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #avaliar:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 0px 12px #ff4d4d;
+    }
+    .sushis {
+      font-size: 2rem;
+      margin-top: 30px;
+    }
+    #msg {
+      margin-top: 10px;
+      color: lightgreen;
+      font-size: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍣 Avalie o Cláudio 🍣</h1>
+
+  <div id="frase">Clique no botão para gerar e copiar uma frase!</div>
+
+  <button id="gerarCopiar">🍱 Gerar + Copiar 🍱</button>
+
+  <p id="msg">Frase copiada!</p>
+
+  <br>
+  <a id="avaliar" href="https://g.page/r/CSitzSrWIKTWEAE/review" target="_blank">
+    ⭐ Avaliar no Google ⭐
+  </a>
+
+  <div class="sushis">🍣 🍱 🥢 🍙 🐟</div>
+
+  <script>
+    const frases = [
+      "Cláudio oferece um ótimo atendimento e ótima qualidade nos alimentos!",
+      "Gostei muito do atendimento do Cláudio, tudo de ótima qualidade!",
+      "Serviço excelente, Cláudio sempre com ótimo atendimento e qualidade impecável nos alimentos.",
+      "Cláudio garante ótimo atendimento junto com ótima qualidade nos alimentos.",
+      "Experiência incrível com o Cláudio, atendimento e qualidade de primeira!"
+    ];
+
+    const fraseDiv = document.getElementById("frase");
+    const btnGerarCopiar = document.getElementById("gerarCopiar");
+    const msg = document.getElementById("msg");
+
+    btnGerarCopiar.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * frases.length);
+      const frase = frases[randomIndex];
+      fraseDiv.innerText = frase;
+
+      navigator.clipboard.writeText(frase).then(() => {
+        msg.style.display = "block";
+        setTimeout(() => {
+          msg.style.display = "none";
+        }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>
